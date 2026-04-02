@@ -1,0 +1,210 @@
+:root {
+  --red: #d11e1e;
+  --deep-red: #b01212;
+  --ink: #c32121;
+  --cream: #f8f6f4;
+  --shadow: rgba(0, 0, 0, 0.15);
+  --pill-shadow: rgba(0, 0, 0, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Trebuchet MS", "Gill Sans", "Verdana", sans-serif;
+  background: radial-gradient(circle at top left, #fff, var(--cream));
+  color: var(--ink);
+}
+
+.banner {
+  background: var(--red);
+  color: #fff;
+  padding: 28px 16px 36px;
+  box-shadow: 0 8px 16px var(--shadow);
+}
+
+.banner-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-size: clamp(36px, 5vw, 64px);
+  letter-spacing: 1px;
+}
+
+/* "event-banner" is exclusive to the events page, since there is no banner there */
+
+.event-banner {
+  max-width: 1100px;
+  margin: 0 auto;
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-size: clamp(36px, 5vw, 64px);
+  letter-spacing: 1px;
+  color: #ffffff;
+}
+
+.page {
+  max-width: 1100px;
+  margin: 28px auto 48px;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 2.2fr 1fr;
+  gap: 28px;
+}
+
+/* Left-aligned banner layout (used by about page) */
+.layout {
+  max-width: 1100px;
+  margin: 28px auto 48px;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 28px;
+  align-items: start;
+  padding: 0 16px;
+}
+
+.layout .banner {
+  padding: 22px 16px;
+  box-shadow: 0 8px 16px var(--shadow);
+  position: sticky;
+  top: 28px;
+  align-self: start;
+}
+
+.layout .banner-inner {
+  max-width: none;
+  margin: 0;
+}
+
+.layout .page {
+  margin: 0;
+  padding: 0;
+  display: block;
+}
+
+.intro h1 {
+  color: var(--red);
+  font-size: clamp(36px, 4.6vw, 56px);
+  margin-bottom: 12px;
+}
+
+.intro p {
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--red);
+}
+
+.cta-row {
+  margin-top: 26px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* the "pill" class isn't actually a pill... */
+
+.pill {
+  background: var(--red);
+  color: #fff;
+  text-decoration: none;
+  padding: 14px 26px;
+  border-radius: 8px;
+  font-size: 20px;
+  border: 2px solid var(--deep-red);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.pill:hover {
+  transform: translateY(-2px);
+  background: #f8f6f4;
+  color: var(--deep-red);
+}
+
+.side {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+}
+
+.credits {
+  color: var(--red);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.side h2 {
+  color: var(--red);
+  font-size: 36px;
+}
+
+/* Video embed styles: simple, responsive iframe */
+.video-card {
+  width: min(560px, 90vw);
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.video-embed {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+}
+
+.video-embed iframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+  height: auto;
+  display: block;
+  border: 0;
+}
+
+/* Global "Back to Home" link used on pages except the homepage */
+.link {
+  display: inline-block;
+  margin: 6px 0 0;
+  color: var(--red);
+  text-decoration: underline;
+  font-weight: 600;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.link:hover,
+.link:focus {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .side {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .video-card {
+    width: min(380px, 92vw);
+  }
+
+  /* Collapse the left-banner layout on small screens */
+  .layout {
+    grid-template-columns: 1fr;
+    padding: 0 12px;
+  }
+
+  .layout .banner {
+    position: static;
+    top: auto;
+    box-shadow: none;
+  }
+
+  .layout .page {
+    display: block;
+  }
+}

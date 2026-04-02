@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FFF - Home</title>
+    <meta name="description" content="FFF's homepage" />
+    <!-- Link to external stylesheet (keeps HTML tidy) -->
+    <link rel="stylesheet" href="css/style_old.css">
+</head>
+<body>
+    <a class="sr-only" href="#main">Skip to content</a>
+    <header>
+        <!-- Top red banner: visual header for the site -->
+        <div class="banner" style="justify-content:space-between;padding:0 1rem">
+        </div>
+    </header>
+    <main id="main" class="container">
+        <!-- Grid: left column for heading + intro; right column for video (flows on mobile) -->
+        <div class="grid">
+            <!-- Left column: heading and introductory paragraph -->
+            <section class="content">
+                <header class="hero">
+                    <h1>Welcome to FFF!</h1>
+                </header>
+                <p class="intro">FFF, or Fun Fan Fanatics, was originally a hangout Discord server created by small OSC creator Elijah_II (or more commonly known as Fan #1) on February 10th, 2025, but as more members continued to join, it became a beloved club space full of friends. Since his sudden departure, one of his closest pals, jakkawak428, has given the server new life along with other members in order to keep the server a place of memories and, of course, fun. Learn more about it below!</p>
+
+                <!-- Small, unobtrusive developer credit -->
+                <p class="credit">Developed by jakkawak428 in partnership with thatcharacterthingy. See About for full credits.</p>
+            </section>
+
+            <!-- Right column: video area (on desktop this is pinned bottom-right). Keep a short paragraph above the iframe. -->
+            <aside class="video-area" aria-label="YouTube video">
+                <p>Watch our latest webisodes and highlights below.</p>
+                <!-- Use a proper YouTube embed URL when available. This iframe is a placeholder. -->
+                <iframe class="video" src="https://www.youtube.com/embed/" title="FFF YouTube" allowfullscreen>
+                    <p>Please update your browser to view this content.</p>
+                </iframe>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Button bar fixed at bottom -->
+    <footer class="button-bar">
+        <div class="container" style="display:flex;justify-content:center;gap:1rem;align-items:center;">
+            <a href="about.html" class="card" style="text-align:center;font-size:1.1rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;">About Us</a>
+            <a href="events.html" class="card" style="text-align:center;font-size:1.1rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;">Events</a>
+            <a href="wiki.html" class="card" style="text-align:center;font-size:1.1rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;">FFF Wiki</a>
+            <a href="youtube.html" class="card" style="text-align:center;font-size:1.1rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;">YouTube/Webisodes</a>
+        </div>
+    </footer>
+
+
+
+    <script>
+        // Safely update the year element if present
+        const yearEl = document.getElementById('year');
+        if(yearEl) yearEl.textContent = new Date().getFullYear();
+
+        // Keyboard shortcut: press "n" to focus the first nav link (if present)
+        document.addEventListener('keydown', e => {
+            if(e.key === 'n' && !/input|textarea/i.test(document.activeElement.tagName)){
+                const firstNav = document.querySelector('nav a');
+                if(firstNav) firstNav.focus();
+            }
+        });
+    </script>
+</body>
+</html>
+<!-- Comments: kept content structure simple and responsive.
+     - Heading + intro live in the left column below the red banner.
+     - Developer credit is small and unobtrusive beneath the intro.
+     - The YouTube iframe is placed in the right column and pinned bottom-right on large screens.
+     Remember to replace the iframe src with a real embed URL when ready. -->
